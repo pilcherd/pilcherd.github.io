@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apps &amp; tools</title>
+  <meta name="description" content="Explore Worship Inc Next, DiskSpaceMap, Docsite Editor and ClusterServiceStarter.">
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f6f7fb;
+      --card: #fff;
+      --ink: #191930;
+      --copy: #51586d;
+      --line: #e0e3ee;
+      --accent: #6043ce;
+    }
+    :root.dark {
+      color-scheme: dark;
+      --page: #10111b;
+      --card: #1a1c2a;
+      --ink: #f7f7ff;
+      --copy: #c3c6da;
+      --line: #303346;
+      --accent: #bca8ff;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0 auto;
+      width: min(1120px, 91%);
+      padding: clamp(24px, 4vw, 54px) 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+    }
+    h1, h2, p { margin: 0 }
+    header, h1, a, .label { display: flex; align-items: center }
+    header { justify-content: space-between; margin-bottom: 26px }
+    h1 { gap: 13px; font-size: 1.8rem; letter-spacing: -.045em }
+    button {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--copy);
+      cursor: pointer;
+    }
+    button:hover { color: var(--accent); border-color: currentColor }
+    button[hidden], .sun, .dark .moon { display: none }
+    .dark .sun { display: block }
+    main {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2vw, 24px);
+    }
+    article {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 3px 10px #14133c06, 0 1px 2px #14133c08;
+      overflow: hidden;
+    }
+    article:not(.feature) { border: 1px solid var(--line) }
+    .feature {
+      grid-column: 1 / -1;
+      isolation: isolate;
+      justify-content: center;
+      background: #211648;
+      color: white;
+      padding: clamp(32px, 4vw, 54px);
+      min-height: 334px;
+    }
+    .landscape, .feature::before {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+    .feature::before {
+      content: "";
+      background: linear-gradient(90deg, #1d1446 0%, #251752f7 19%, #2b1858c4 40%, transparent 65%);
+      z-index: 0;
+    }
+    .feature > :not(.landscape) { position: relative }
+    .label {
+      gap: 7px;
+      color: #e1d5ff;
+      font-size: .76rem;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+    h2 { font-size: clamp(1.25rem, 2vw, 1.48rem); letter-spacing: -.036em; line-height: 1.2 }
+    .feature h2 { margin: 14px 0 12px; font-size: clamp(2.25rem, 4.4vw, 3.5rem); letter-spacing: -.05em }
+    .feature p { max-width: min(25em, 49%); font-size: 1.1rem; color: #efeafb; text-wrap: pretty }
+    a {
+      width: fit-content;
+      gap: 9px;
+      color: var(--accent);
+      font-weight: 650;
+      font-size: .94rem;
+      text-decoration: none;
+    }
+    a::after { content: ""; position: absolute; inset: 0 }
+    article:focus-within, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+    article:hover a { text-decoration: underline; text-underline-offset: 4px }
+    .feature a {
+      background: white;
+      color: #24194c;
+      margin-top: 26px;
+      padding: 12px 19px;
+      border-radius: 11px;
+    }
+    .feature a::after { display: none }
+    .feature:hover a { text-decoration: none }
+    .feature a:hover { background: #f1eaff }
+    .art {
+      display: grid;
+      place-items: center;
+      height: 165px;
+      background-color: var(--tint);
+      background-image: radial-gradient(#ffffff80, transparent 72%), radial-gradient(#18245420 1px, transparent 1px);
+      background-size: cover, 15px 15px;
+      background-position: center;
+    }
+    .art svg { height: 145px; width: 190px; max-width: 100% }
+    .details { display: flex; flex: 1; flex-direction: column; padding: clamp(20px, 2.1vw, 28px) }
+    .details p { margin: 12px 0 24px; flex: 1; color: var(--copy); text-wrap: pretty }
+    @media (min-width: 621px) and (max-width: 1130px) {
+      .landscape { width: 1200px; left: 73%; transform: translateX(-73%) }
+      .feature::before { background: linear-gradient(90deg, #1d1446, #251752db 43%, transparent 72%) }
+    }
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr }
+      article:not(.feature) { display: grid; grid-template-columns: 32% 1fr }
+      .art { height: 100% }
+      .feature p { max-width: 52% }
+      .details p { margin-bottom: 16px }
+    }
+    @media (max-width: 620px) {
+      header { margin-bottom: 18px }
+      h1 { font-size: 1.55rem }
+      article:not(.feature) { display: flex }
+      .feature { padding: 26px 22px 190px; justify-content: start }
+      .feature h2 { font-size: clamp(1.7rem, 7.8vw, 2.25rem) }
+      .feature p { font-size: 1rem; max-width: none }
+      .feature a { margin-top: 20px }
+      .landscape { top: auto; height: 255px }
+      .feature::before { background: linear-gradient(to top, transparent 135px, #211648 255px) }
+      .art { height: 150px }
+      h2 { overflow-wrap: anywhere }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 20 20">
+      <path d="M5 15 15 5M5 5h10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/>
+    </symbol>
+  </svg>
+  <header>
+    <h1>
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="#7150ea">
+        <rect x="1" y="2" width="13" height="13" rx="4"/>
+        <rect x="18" y="2" width="13" height="13" rx="4" transform="rotate(12 24 8)" fill="#a38aff"/>
+        <rect x="1" y="18" width="13" height="13" rx="4"/>
+        <rect x="17" y="18" width="13" height="13" rx="4"/>
+      </svg>
+      Apps &amp; tools
+    </h1>
+    <button type="button" hidden aria-label="Dark mode" aria-pressed="false">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+        <g class="sun">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+        </g>
+      </svg>
+    </button>
+  </header>
+  <main>
+    <article class="feature">
+      <svg class="landscape" viewBox="0 0 1120 350" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="sky" cx="77%" cy="63%" r="66%" gradientTransform="translate(0 -0.63) scale(1 2)">
+            <stop stop-color="#ffdb91"/>
+            <stop offset=".14" stop-color="#ff9c86"/>
+            <stop offset=".29" stop-color="#d873b2"/>
+            <stop offset=".48" stop-color="#8152bd"/>
+            <stop offset=".8" stop-color="#412887"/>
+            <stop offset="1" stop-color="#27184f"/>
+          </radialGradient>
+          <linearGradient id="sun" x2="0" y2="1">
+            <stop stop-color="#fffde1"/>
+            <stop offset="1" stop-color="#ffd089"/>
+          </linearGradient>
+          <linearGradient id="water" x2="0" y2="1">
+            <stop stop-color="#ffb39c"/>
+            <stop offset=".35" stop-color="#b967bc"/>
+            <stop offset="1" stop-color="#423292"/>
+          </linearGradient>
+          <path id="pine" d="M0 0l-3 12 2-1-5 10 3-1-6 10 4-1-6 11 5-2-7 12 6-2-8 12 13-3v8h4v-8l13 3-8-12 6 2-7-12 5 2-6-11 4 1-6-10 3 1-5-10 2 1Z"/>
+          <g id="grove">
+            <use href="#pine" transform="translate(0 19) scale(.72)"/>
+            <use href="#pine" x="12"/>
+            <use href="#pine" transform="translate(24 24) scale(.65)"/>
+            <use href="#pine" transform="translate(32 10) scale(.87)"/>
+            <use href="#pine" transform="translate(47 30) scale(.57)"/>
+          </g>
+          <path id="star" d="M0-5Q.6-.6 4 0 .6.6 0 5-.6.6-4 0-.6-.6 0-5"/>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h1120v350H0Z"/>
+        <g fill="#fff3e4">
+          <use href="#star" x="630" y="52"/>
+          <use href="#star" x="1000" y="67"/>
+          <use href="#star" x="801" y="22"/>
+          <use href="#star" x="544" y="114"/>
+          <path stroke="#fff" stroke-linecap="round" opacity=".8" d="M497 48h1m33 23h.5M692 32h1m-20 51h1m38-17h.2m16-26h.5m47 50h1m-20-70h.1m189 12h1m10 54h.5m68-46h1m40 38h1m16-18h.5M582 94h1m25-65h1m-45-9h1m301 33h1m16 19h.5m-59 9h.1m252-54h.2"/>
+        </g>
+        <circle cx="864" cy="160" r="84" fill="#ffcf97" opacity=".1"/>
+        <circle cx="864" cy="160" r="67" fill="#ffe59a" opacity=".16"/>
+        <circle cx="864" cy="160" r="53" fill="url(#sun)"/>
+        <path fill="#ffdac1" opacity=".46" d="M635 137l84-6 28 3 65 2-113 3ZM890 153l54-5 58 3 64 2-96 2ZM708 167l76-6 87 5Z"/>
+        <path fill="#b365a2" d="M0 210l637-62 94 48 42-19 34 10 9-3 34 18 21-7 11 2 45-21 12 4 59-30 122 35v100H0Z"/>
+        <path fill="#8850a3" d="M0 165l557-34 43 24 10-3 63 25 18-3 41 20 35 4 38 16 36 7 43-11 36-5 77-30 16 2 69-34 38 3v111H0Z"/>
+        <path fill="#603d94" d="M380 176l124-25 53 26 37-4 38 16 19-1 59 20 31 3 65 21 54 5 58-14 22-12 34-7 25-15 21-1 57-28 43-2v97H380Z"/>
+        <path fill="#432e80" d="M0 247V133l545 62 74 7 54 18 68 7 39 13 58 6h40l67-15 44-20 43-8 88-39v91Z"/>
+        <path fill="url(#water)" d="M0 245h1120v105H410Z"/>
+        <path fill="#ffe5a5" d="M817 246h94l-66 3h43l-44 3-22-1 18-2Zm22 9h61l-51 2Zm-33 5 75-1-3 2Zm40 4 47-1-14 3h-46Zm-26 6 56-2-2 3Zm14 6 64-2-37 4Zm-25 6 59-2 13 2Zm45 3 38 1-53 2Zm-31 8 52-2-23 3Zm29 4h43l-37 2Zm-27 8 44-3 12 2Zm29 6 39-2-18 3Z"/>
+        <path fill="#efaae0" d="M679 251h121l-51 2Zm38 8h87l-59 2Zm187-6h91l-48 2Zm-12 12h79l-38 2Zm-136 6h63l-43 2Zm33 16h45l-35 2Zm103-5h73l-50 2Zm-18 18h46l-38 2Z"/>
+        <g fill="#312068">
+          <path d="M0 173l623 43 58 21 42 7 57 9 32 1-812 9Zm1120 5-98 38-51 24-69 12 218 4Z"/>
+          <use href="#grove" transform="translate(572 176) scale(.7)"/>
+          <use href="#grove" transform="translate(608 192) scale(.5)"/>
+          <use href="#grove" transform="translate(634 202) scale(.47)"/>
+          <use href="#grove" transform="translate(657 218) scale(.36)"/>
+          <use href="#grove" transform="translate(676 224) scale(.3)"/>
+          <use href="#grove" transform="translate(691 229) scale(.25)"/>
+          <use href="#grove" transform="translate(707 233) scale(.22)"/>
+          <use href="#grove" transform="translate(971 225) scale(.24)"/>
+          <use href="#grove" transform="translate(982 213) scale(.32)"/>
+          <use href="#grove" transform="translate(999 200) scale(.42)"/>
+          <use href="#grove" transform="translate(1018 187) scale(.52)"/>
+          <use href="#grove" transform="translate(1046 168) scale(.72)"/>
+        </g>
+        <g fill="#211549">
+          <path d="M0 205l528-4 102 46 39 17 72 16 48 4-132 7 96 12 44 18 38 10 72 19H0Z"/>
+          <path d="M1120 196-66 28-53 36-89 17 126 5-70 11-39 14-44 21-27 22h262Z"/>
+          <use href="#grove" transform="translate(478 82) scale(2.3)"/>
+          <use href="#grove" transform="translate(554 140) scale(1.6)"/>
+          <use href="#grove" transform="translate(613 193) scale(1.1)"/>
+          <use href="#grove" transform="translate(657 228) scale(.7)"/>
+          <use href="#grove" transform="translate(693 250) scale(.46)"/>
+          <use href="#grove" transform="translate(714 260) scale(.36)"/>
+          <use href="#grove" transform="translate(994 238) scale(.4)"/>
+          <use href="#grove" transform="translate(1014 217) scale(.65)"/>
+          <use href="#grove" transform="translate(1035 182) scale(1)"/>
+          <use href="#grove" transform="translate(1063 126) scale(1.7)"/>
+        </g>
+        <g fill="#140f35">
+          <path d="M0 211l629 84 109 32 55 23H0Zm1120 19-105 68-86 52h191Z"/>
+          <use href="#grove" transform="translate(532 139) scale(2.65)"/>
+          <use href="#grove" transform="translate(627 219) scale(1.45)"/>
+          <use href="#grove" transform="translate(692 272) scale(1)"/>
+          <use href="#grove" transform="translate(734 301) scale(.74)"/>
+          <use href="#grove" transform="translate(961 287) scale(.76)"/>
+          <use href="#grove" transform="translate(998 224) scale(1.32)"/>
+          <use href="#grove" transform="translate(1045 115) scale(2.6)"/>
+          <use href="#pine" transform="translate(1112 51) scale(3.45)"/>
+        </g>
+        <path fill="none" stroke="#452561" stroke-width="2" stroke-linecap="round" d="M729 109q8 0 12 7 2-8 12-11m-47 19q6 0 9 4 1-5 7-7m47-24q5 0 8 4 2-5 8-7"/>
+      </svg>
+      <span class="label">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M8 1q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm8-1q.6 3.4 4 4-3.4.6-4 4-.6-3.4-4-4 3.4-.6 4-4Z"/>
+        </svg>
+        Featured app
+      </span>
+      <h2>Worship Inc Next</h2>
+      <p>Build setlists, transpose chord charts, and project live lyrics for your worship team on Windows and iPad.</p>
+      <a href="https://github.com/pilcherd/WorshipInc" aria-label="View Worship Inc Next on GitHub">
+        <svg width="19" height="19" aria-hidden="true"><use href="#github"/></svg>
+        View on GitHub
+        <svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </article>
+
+    <article>
+      <div class="art" style="--tint: #dceaff">
+        <svg viewBox="0 0 190 145" aria-hidden="true">
+            <defs>
+              <linearGradient id="blue" x2=".8" y2="1">
+                <stop stop-color="#53bcff"/><stop offset="1" stop-color="#2463eb"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-7 95 75)">
+              <rect x="33" y="32" width="124" height="95" rx="13" fill="#2965bd" opacity=".17"/>
+              <rect x="33" y="25" width="124" height="95" rx="13" fill="white" stroke="#709ef1" stroke-width="2"/>
+              <rect x="39" y="31" width="65" height="57" rx="7" fill="url(#blue)"/>
+              <rect x="108" y="31" width="43" height="36" rx="6" fill="#79d9fb"/>
+              <rect x="108" y="71" width="43" height="43" rx="6" fill="#4787f3"/>
+              <rect x="39" y="92" width="36" height="22" rx="5" fill="#85aefe"/>
+              <rect x="79" y="92" width="25" height="22" rx="5" fill="#a5e7ff"/>
+            </g>
+            <path d="m120 86 35 16-15 5-6 15Z" fill="#193b90" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="details">
+        <h2>DiskSpaceMap</h2>
+        <p>See which files take up the most space on your Windows drive. Click a folder in the map to explore what’s inside.</p>
+        <a href="https://github.com/pilcherd/DiskSpaceMap" aria-label="View DiskSpaceMap on GitHub">
+          <svg width="19" height="19" aria-hidden="true"><use href="#github"/></svg>
+          View on GitHub
+          <svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article>
+      <div class="art" style="--tint: #d4f4eb">
+        <svg viewBox="0 0 190 145" aria-hidden="true">
+            <g transform="rotate(-6 90 75)">
+              <rect x="47" y="20" width="83" height="112" rx="10" fill="#13776f" opacity=".17"/>
+              <rect x="47" y="14" width="83" height="112" rx="10" fill="#fff" stroke="#51beaf" stroke-width="2"/>
+              <path d="M63 35h27" stroke="#109283" stroke-width="8" stroke-linecap="round"/>
+              <path d="M62 53h51M62 65h37M62 102h33" fill="none" stroke="#98d8cd" stroke-width="5" stroke-linecap="round"/>
+              <rect x="60" y="76" width="49" height="15" rx="3" fill="#b8f3de"/>
+            </g>
+            <g transform="rotate(37 129 82)">
+              <path fill="#08776d" d="M117 43h24v76l-12 18-12-18Z"/>
+              <path fill="#ffdcab" d="M117 115h24l-12 21Z"/>
+              <path fill="#134e4a" d="m125 129 4 8 4-8Z"/>
+              <path fill="#10b89a" d="M117 48h24v67h-24Z"/>
+              <path fill="#4fdfb3" d="M117 48h9v67h-9Z"/>
+              <path fill="#0b9280" d="M135 48h6v67h-6Z"/>
+              <path fill="#116962" d="M117 44q0-7 7-7h10q7 0 7 7v8h-24Z"/>
+              <path fill="#f4fffc" d="M117 52h24v5h-24Z"/>
+            </g>
+        </svg>
+      </div>
+      <div class="details">
+        <h2>Docsite Editor</h2>
+        <p>Edit Docusaurus pages visually or in Markdown. Preview changes with your site’s own styling as you write.</p>
+        <a href="https://github.com/pilcherd/docsite-editor" aria-label="View Docsite Editor on GitHub">
+          <svg width="19" height="19" aria-hidden="true"><use href="#github"/></svg>
+          View on GitHub
+          <svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article>
+      <div class="art" style="--tint: #ffead6">
+        <svg viewBox="0 0 190 145" aria-hidden="true">
+            <defs>
+              <linearGradient id="orange" x2=".4" y2="1">
+                <stop stop-color="#ffb24f"/><stop offset="1" stop-color="#f07022"/>
+              </linearGradient>
+              <g id="server">
+                <rect width="109" height="34" rx="8" fill="#bd5018"/>
+                <rect width="109" height="30" rx="8" fill="url(#orange)" stroke="#ffce8a" stroke-width="1.5"/>
+                <circle cx="16" cy="15" r="4" fill="#fff6db"/>
+                <circle cx="29" cy="15" r="4" fill="#ffde93"/>
+                <path d="M80 12v6m7-6v6m7-6v6" stroke="#b74b17" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </defs>
+            <g transform="rotate(-6 95 75)">
+              <rect x="32" y="29" width="109" height="105" rx="9" fill="#b14408" opacity=".15"/>
+              <use href="#server" x="32" y="17"/>
+              <use href="#server" x="32" y="55"/>
+              <use href="#server" x="32" y="93"/>
+            </g>
+            <circle cx="137" cy="99" r="29" fill="#863812" opacity=".2"/>
+            <circle cx="137" cy="95" r="29" fill="#fffbf3" stroke="#f49b4d" stroke-width="2"/>
+            <path d="M130 82q0-2 3-1l18 12q3 2 0 4l-18 12q-3 1-3-1Z" fill="#eb6613"/>
+        </svg>
+      </div>
+      <div class="details">
+        <h2>Cluster<wbr>Service<wbr>Starter</h2>
+        <p>Give a cluster a separate way to start and stop a Windows service and track whether it’s running.</p>
+        <a href="https://github.com/pilcherd/ClusterServiceStarter" aria-label="View ClusterServiceStarter on GitHub">
+          <svg width="19" height="19" aria-hidden="true"><use href="#github"/></svg>
+          View on GitHub
+          <svg width="16" height="16" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </article>
+  </main>
+  <script>
+    const toggle = document.querySelector('button');
+    const setDark = enabled => {
+      document.documentElement.classList.toggle('dark', enabled);
+      toggle.setAttribute('aria-pressed', String(enabled));
+    };
+    setDark(window.matchMedia('(prefers-color-scheme: dark)').matches);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setDark(!document.documentElement.classList.contains('dark')));
+  </script>
+</body>
+</html>
